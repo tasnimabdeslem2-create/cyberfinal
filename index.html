@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musée du Numérique</title>
+<style>
+:root{--bg:#f4f1ea;--encre:#1d1b19;--or:#b8862b;--nuit:#14181f;--ok:#2f8f5b;--ko:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--encre);font-family:Georgia,serif;line-height:1.5}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding:.8rem 1.5rem;background:var(--nuit);color:#fff;font-family:system-ui,sans-serif;position:sticky;top:0;z-index:5}
+header a{color:#fff;text-decoration:none}
+.logo{font-weight:700;font-size:1.1rem;margin-right:auto}
+nav{display:flex;gap:1rem;flex-wrap:wrap}nav a{opacity:.8;font-size:.9rem}nav a:hover{opacity:1}
+#prog{background:var(--or);color:#111;padding:.2rem .7rem;border-radius:99px;font-size:.8rem;font-weight:700}
+main{max-width:980px;margin:0 auto;padding:2rem 1.2rem;animation:fade .5s}
+h1,h2{font-weight:normal}
+svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hero{display:flex;align-items:center;gap:1.5rem;padding:2rem;border-radius:16px;color:#fff;overflow:hidden;position:relative;margin:1rem 0}
+.hero h1{margin:.2rem 0;font-size:2rem}.hero small{font:.8rem system-ui;letter-spacing:.15em;text-transform:uppercase;opacity:.8}
+.hero svg{width:110px;height:110px;flex:none;opacity:.9;animation:float 4s ease-in-out infinite}
+.hero.hall{background:linear-gradient(135deg,#14181f,#3b3322)}
+.hero.passe{background:linear-gradient(135deg,#2a2118,#8a6523)}
+.hero.present{background:linear-gradient(135deg,#102a43,#1f6fb2)}
+.hero.futur{background:linear-gradient(135deg,#1a1033,#7b2ff7 70%,#00d4ff)}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#0002 3px 4px);pointer-events:none}
+.portes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin:2rem 0}
+.porte{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:2rem 1rem;background:var(--nuit);color:#fff;border:3px solid #2b323d;border-radius:120px 120px 10px 10px;text-decoration:none;transition:.3s;font-family:system-ui,sans-serif}
+.porte:hover{transform:translateY(-6px);border-color:var(--or)}
+.porte.ouvert{border-color:var(--ok);background:#1b3326}
+.porte .cad{font-size:2.6rem}.porte small{opacity:.7}
+.frise{display:flex;overflow-x:auto;gap:0;margin:1rem 0 2rem;padding:1rem 0;border-top:3px solid var(--or)}
+.frise div{flex:1 0 140px;position:relative;padding-top:1rem;font:.85rem system-ui}
+.frise div::before{content:"";position:absolute;top:-1.55rem;left:0;width:14px;height:14px;border-radius:50%;background:var(--or);border:3px solid var(--bg)}
+.frise b{display:block;font-size:1.3rem;font-family:Georgia,serif;color:var(--or)}
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin:1.5rem 0 .5rem}
+.chiffre{background:var(--nuit);color:#fff;padding:1.2rem;border-radius:12px;text-align:center;font-family:system-ui,sans-serif}
+.chiffre .nb{display:block;font:700 2.2rem Georgia,serif;color:#ffd37a}
+.chiffre span:last-child{font-size:.85rem;opacity:.85}
+.note{font:.8rem system-ui;color:#777;margin:.3rem 0 1.5rem}
+.cadenas{font-size:4rem;text-align:center}.cadenas.shake{animation:shake .4s}.cadenas.ouvre{animation:pop .8s}
+.cat{display:inline-block;border:1px solid var(--or);color:var(--or);border-radius:99px;padding:.1rem .7rem;font:.8rem system-ui}
+.enigme{background:var(--nuit);color:#d6e2ee;padding:1.2rem;border-radius:10px;font-family:ui-monospace,Consolas,monospace;margin:1rem 0;overflow-x:auto}
+.enigme code{color:#ffd37a;font-size:1.2rem}.enigme pre{margin:.5rem 0;white-space:pre-wrap}
+form{display:flex;gap:.5rem;flex-wrap:wrap}
+input{flex:1 1 200px;padding:.7rem;font:1rem ui-monospace,monospace;border:2px solid #bbb;border-radius:8px}
+button{padding:.7rem 1.1rem;border:0;border-radius:8px;background:var(--or);color:#111;font:700 .95rem system-ui;cursor:pointer}
+button.sec{background:#d9d3c5}
+#ret{font:600 1rem system-ui}.ok{color:var(--ok)}.ko{color:var(--ko)}
+#ind-liste{font:.95rem system-ui;color:#555}
+.expo{display:grid;gap:1rem;margin:1.5rem 0}
+.carte{display:flex;gap:1.2rem;align-items:center;background:#fff;border-left:5px solid var(--or);padding:1rem 1.2rem;border-radius:8px;box-shadow:0 2px 8px #0001;animation:fade .6s both}
+.carte .ico{color:var(--or);background:var(--nuit);border-radius:12px;padding:.7rem;flex:none}.carte .ico svg{width:64px;height:64px;display:block}
+.carte b{color:var(--or);font-family:system-ui}.carte p{margin:.3rem 0 0}
+.victoire{background:var(--ok);color:#fff;padding:1.2rem;border-radius:12px;text-align:center;font-size:1.2rem}
+.hero.escape{background:linear-gradient(135deg,#0b1f14,#0f7a3d 70%,#00ff9c)}
+.etapes{display:flex;gap:.6rem;list-style:none;padding:0;margin:1.2rem 0;font-family:system-ui,sans-serif}
+.etapes li{flex:1;text-align:center;padding:.7rem;border-radius:10px;background:#e4dfd2;opacity:.6}
+.etapes li.actif{opacity:1;outline:3px solid var(--or)}.etapes li.fait{opacity:1;background:#cfe9d9}
+.cta{display:block;margin:1.5rem 0;padding:1.3rem;border-radius:14px;background:var(--nuit);color:#fff;text-decoration:none;border:2px solid #00c46a;font-family:system-ui,sans-serif}
+.cta:hover{background:#0d2a1c}.cta b{color:#5dffb0;font-size:1.15rem}
+.cles{font:700 1.1rem ui-monospace,monospace;text-align:center;background:var(--nuit);color:#ffd37a;padding:1rem;border-radius:10px}
+#scene3d{position:relative;height:calc(100vh - 170px);min-height:420px;border-radius:14px;overflow:hidden;background:#0b0e14;color:#fff;font-family:system-ui,sans-serif}
+#msg3d{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1rem}
+#hud{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+#hud button,#pad button{padding:.45rem .8rem;background:#14181fcc;color:#fff;border:1px solid #ffffff44;font-size:.85rem}
+#aide{position:absolute;top:10px;right:10px;background:#0009;padding:.4rem .7rem;border-radius:8px;font-size:.78rem;max-width:40%}
+#pad{position:absolute;right:12px;top:50%;display:flex;flex-direction:column;gap:8px;z-index:2}
+#pad button{font-size:1.2rem;padding:.8rem 1rem;touch-action:none}
+#fiche{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(560px,92%);background:#14181fee;padding:1rem 1.2rem;border-radius:12px;border-left:4px solid var(--or);display:none}
+#fiche p{margin:.3rem 0}#fiche a{color:#5dffb0}
+#pad{right:auto;left:12px;top:auto;bottom:14px;align-items:center}#pad div{display:flex;gap:8px}
+#detail{position:absolute;right:14px;bottom:14px;width:min(360px,92%);background:#14181ff2;padding:1.2rem;border-radius:12px;border-left:4px solid var(--or);display:none;z-index:3}
+#detail h3{margin:.2rem 0;font:1.5rem Georgia,serif;color:#ffd37a}#detail small{opacity:.75}#detail a{color:#5dffb0}
+#fermer{position:absolute;top:8px;right:8px;padding:.2rem .6rem;background:#2a3340;color:#fff}.astuce{font-size:.8rem;opacity:.7}
+body{background:radial-gradient(circle at 20% 0,#fffaf0,#f4f1ea 55%,#e9e3d3)}
+header{background:linear-gradient(90deg,#10141b,#1b2230);box-shadow:0 2px 14px #0006}
+nav a{padding:.25rem .6rem;border-radius:99px;transition:.2s}nav a:hover{background:#ffffff18}
+.hero{box-shadow:0 12px 30px #0003;background-size:200% 200%;animation:grad 12s ease infinite}
+.hero svg{filter:drop-shadow(0 0 14px #fff8)}
+.hero::before{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(#ffffff33,#0000 70%)}
+.salle.passe{--zone:#d9822b}.salle.present{--zone:#3aa0ff}.salle.futur{--zone:#b04bff}
+.porte{border-color:var(--zone,#2b323d);background:linear-gradient(180deg,#1b2230,#10141b);box-shadow:0 8px 22px #0003}
+.porte:hover{box-shadow:0 0 28px var(--zone,#b8862b)}.porte .cad{filter:drop-shadow(0 0 10px var(--zone,#fff0))}
+.carte{border-left-color:var(--zone,var(--or));transition:.25s}.carte:hover{transform:translateX(6px);box-shadow:0 6px 18px #0002}
+.carte b,.carte .ico{color:var(--zone,var(--or))}
+.chiffre{border-top:3px solid var(--zone,var(--or));box-shadow:0 6px 16px #0003}.chiffre .nb{text-shadow:0 0 16px var(--zone,#ffd37a66)}
+h2{border-bottom:2px solid #0001;padding-bottom:.3rem}
+.frise div::before{box-shadow:0 0 10px var(--or)}
+button{transition:.2s}button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.cta{transition:.25s;background:linear-gradient(120deg,#0f2a1c,#14181f)}.cta:hover{transform:translateY(-3px);box-shadow:0 10px 26px #00c46a55}
+#mini{position:absolute;right:10px;top:100px;border:1px solid #ffffff55;border-radius:8px;cursor:pointer;z-index:2}
+@keyframes grad{50%{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.portail{text-align:center}.portail h1{margin:1.2rem 0 .3rem;font-size:2.3rem}.accroche{max-width:640px;margin:0 auto 1rem}
+.facade{position:relative;border-radius:18px;overflow:hidden;margin:0 auto;max-width:760px;background:linear-gradient(#070b18,#16213d 70%,#2b2f4a);box-shadow:0 18px 50px #0008}
+.facade::before{content:"";position:absolute;inset:0;opacity:.85;animation:scint 4s ease-in-out infinite alternate;background-size:200px 130px;
+ background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,#0000),radial-gradient(1px 1px at 110px 70px,#fff,#0000),radial-gradient(1.5px 1.5px at 180px 20px,#ffe9b0,#0000),radial-gradient(1px 1px at 60px 110px,#fff,#0000)}
+.facade svg{position:relative;display:block;width:100%;height:auto;fill:#000;stroke:none;stroke-width:1;stroke-linecap:butt}
+.vantail{transform-box:fill-box;transition:transform 1.1s cubic-bezier(.6,0,.2,1)}.vantail.g{transform-origin:left center}.vantail.d{transform-origin:right center}
+.facade.ouvre .vantail{transform:scaleX(.1)}
+.gros{font-size:1.15rem;padding:.9rem 1.8rem;margin:.5rem}
+#enigme3d{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,94%);max-height:88%;overflow:auto;background:#14181ff5;padding:1.2rem 1.4rem;border-radius:14px;border:1px solid #ffffff33;display:none;z-index:4}
+#enigme3d h3{font:1.3rem Georgia,serif;color:#ffd37a;margin:.2rem 2rem .8rem 0}#enigme3d a{color:#5dffb0}#ind-liste2{color:#cbd5e1;font:.9rem system-ui}#ret2{font:600 1rem system-ui}
+#fermer2{position:absolute;top:8px;right:8px;background:#2a3340;color:#fff;padding:.2rem .6rem}
+@keyframes scint{to{opacity:.35}}
+.portail{position:fixed;inset:0;z-index:20;overflow:hidden;background:#070b18}
+.facade{position:absolute;inset:0;max-width:none;margin:0;border-radius:0;box-shadow:none}
+.facade svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform 1.5s cubic-bezier(.6,0,.9,.6)}
+.facade.ouvre svg{transform:scale(2.6);transform-origin:50% 70%}
+.facade::after{content:"";position:absolute;inset:0;background:#fff3c8;opacity:0;pointer-events:none;transition:opacity .5s ease 1s}
+.facade.ouvre::after{opacity:1}
+#porteMusee{cursor:pointer;outline:none}#porteMusee:hover .vantail rect{fill:#5a3f27}
+.halo{animation:halo 1.6s ease-in-out infinite}#porteMusee:hover ~ .halo{stroke-width:6}
+.portail .haut,.portail .bas{position:absolute;left:0;right:0;text-align:center;color:#fff;font:600 clamp(.95rem,2.2vw,1.3rem) system-ui,sans-serif;text-shadow:0 2px 10px #000;padding:0 1rem;pointer-events:none}
+.portail .haut{top:4vh}.portail .bas{bottom:4vh;animation:halo 1.6s ease-in-out infinite}
+#plein{position:absolute;top:12px;right:12px;padding:.4rem .7rem;background:#14181fcc;color:#fff;border:1px solid #ffffff44;font-size:1.1rem}
+@keyframes halo{50%{opacity:.25}}
+.plus{margin-top:.7rem}.plus summary{cursor:pointer;font:600 .9rem system-ui;color:var(--zone,var(--or))}
+.plus-corps p{margin:.5rem 0}.plus-corps ul{margin:.4rem 0 .4rem 1.1rem;padding:0}.plus-corps li{margin:.25rem 0}
+.saviez{background:#fff6dc;border-left:3px solid var(--or);padding:.5rem .7rem;border-radius:6px;font-size:.95rem}
+#detail{max-height:74%;overflow:auto}#detail .plus-corps{font-size:.88rem;line-height:1.45}#detail .saviez{background:#ffffff14;color:#ffe9b0}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+@keyframes pop{50%{transform:scale(1.5) rotate(-10deg)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(max-width:560px){.hero{flex-direction:column;text-align:center}.carte{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#hall">🏛️ Musée du Numérique</a>
+  <nav id="nav"></nav><span id="prog"></span>
+</header>
+<main id="app"></main>
+
+<!-- DEBUG DEV (Salle du Présent - Web Security) : flag laissé dans la source HTML -> spyware -->
+
+<script>
+// ===== Illustrations (SVG intégrés, aucune image externe à télécharger) =====
+const ICONES = {
+  eniac:'<rect x="8" y="10" width="48" height="44" rx="3"/><path d="M17 22h30M17 32h30M17 42h30" stroke-dasharray="0 7" stroke-width="4"/>',
+  arpanet:'<circle cx="12" cy="14" r="5"/><circle cx="52" cy="14" r="5"/><circle cx="12" cy="50" r="5"/><circle cx="52" cy="50" r="5"/><path d="M17 14h30M12 19v26M52 19v26M17 50h30M16 18l32 28"/>',
+  web:'<circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="9" ry="22"/><path d="M10 32h44M14 21h36M14 43h36"/>',
+  cloud:'<path d="M18 46a10 10 0 0 1-1-20 14 14 0 0 1 27-3 11 11 0 0 1 2 23z"/>',
+  ia:'<circle cx="12" cy="18" r="4"/><circle cx="12" cy="46" r="4"/><circle cx="32" cy="12" r="4"/><circle cx="32" cy="32" r="4"/><circle cx="32" cy="52" r="4"/><circle cx="52" cy="32" r="4"/><path d="M16 18l12-6M16 18l12 14M16 46l12-14M16 46l12 6M36 12l12 20M36 32h12M36 52l12-20"/>',
+  shield:'<path d="M32 8l20 8v14c0 14-9 23-20 27C21 53 12 44 12 30V16z"/><path d="M23 32l7 7 12-14"/>',
+  quantum:'<ellipse cx="32" cy="32" rx="24" ry="9"/><ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(120 32 32)"/><circle cx="32" cy="32" r="3" fill="currentColor"/>',
+  lock:'<rect x="14" y="28" width="36" height="26" rx="4"/><path d="M22 28v-7a10 10 0 0 1 20 0v7"/><circle cx="32" cy="41" r="3" fill="currentColor"/>',
+  chip:'<rect x="18" y="18" width="28" height="28" rx="3"/><path d="M26 10v8M38 10v8M26 46v8M38 46v8M10 26h8M10 38h8M46 26h8M46 38h8"/><rect x="26" y="26" width="12" height="12"/>'
+};
+const svg = k => `<svg viewBox="0 0 64 64" aria-hidden="true">${ICONES[k]}</svg>`;
+
+// ===== DONNÉES : 3 salles verrouillées par une énigme =====
+const SALLES = {
+  passe: {
+    nom: "Salle du Passé", icone: "📜", cat: "Cryptographie", titre: "Aux origines du numérique", logo: "eniac",
+    chiffres: [[17500,0,"≈ ","","tubes à vide dans l'ENIAC"],[27,0,"≈ "," tonnes","c'est le poids de l'ENIAC"],[5000,0,"≈ ","","additions par seconde"],[4,0,"","","nœuds sur ARPANET fin 1969"]],
+    note: "Valeurs approximatives d'après les sources historiques.",
+    expo: [["1946","ENIAC","L'un des tout premiers ordinateurs électroniques : des milliers de tubes à vide, une pièce entière.","eniac"],
+           ["1969","ARPANET","Le premier message circule entre deux ordinateurs distants : l'ancêtre d'Internet.","arpanet"],
+           ["1991","Le Web","Né au CERN, il rend Internet accessible grâce aux pages liées entre elles.","web"]]
+  },
+  present: {
+    nom: "Salle du Présent", icone: "💻", cat: "Web Security", titre: "Le monde numérique aujourd'hui", logo: "cloud",
+    chiffres: [[6,0,""," milliards","d'internautes en 2025"],[74,0,""," %","de la population mondiale en ligne"],[2.2,1,""," milliards","de personnes encore hors ligne"],[3,0,"≈ "," milliards","d'abonnements 5G"]],
+    note: "Source : UIT, Facts and Figures 2025 (estimations).",
+    expo: [["Cloud","Vos données dans le nuage","Photos, documents et applications vivent sur des serveurs distants, accessibles de partout.","cloud"],
+           ["IA générative","Des machines qui créent","Textes, images et code sont produits à partir d'une simple consigne.","ia"],
+           ["Cybersécurité","Protéger l'essentiel","Mots de passe solides, double authentification et vigilance face aux faux messages.","shield"]]
+  },
+  futur: {
+    nom: "Salle du Futur", icone: "🚀", cat: "Network Security", titre: "Le numérique de demain", logo: "quantum",
+    chiffres: [[1994,0,"","","algorithme de Shor : la menace pour le chiffrement actuel"],[3,0,""," normes","post-quantiques publiées par le NIST en 2024"]],
+    note: "Source : NIST (normes FIPS 203, 204 et 205, août 2024).",
+    expo: [["Quantique","Des calculs hors norme","Les ordinateurs quantiques promettent de résoudre certains problèmes bien plus vite.","quantum"],
+           ["Post-quantique","Chiffrer pour demain","De nouveaux algorithmes sont conçus pour résister aux futures machines.","lock"],
+           ["Objets connectés","Un monde de capteurs","Maisons, villes et véhicules échangent des données en permanence.","chip"]]
+  }
+};
+const FRISE = [["1946","ENIAC, premier grand ordinateur électronique"],["1969","Premier message sur ARPANET"],["1991","Naissance du Web"],["2022","L'IA générative entre dans le grand public"],["2024","Premières normes post-quantiques"]];
+
+// ===== Cyber Escape : énigmes et réponses gérées par server.py =====
+const IDS = Object.keys(SALLES), CLE = "musee.numerique.v5";
+const MISSION = "Cette nuit, l'IA qui gère le musée a été piratée : les archives secrètes sont verrouillées par trois verrous, un par salle. Visitez les salles pour comprendre les indices, résolvez les énigmes dans l'ordre et reprenez la main.";
+const ETAPES = [{ salle: "passe", cat: "Cryptographie" }, { salle: "present", cat: "Web Security" }, { salle: "futur", cat: "Network Security" }];
+const ERR = "⚠️ Serveur du jeu injoignable. Dans un terminal, lancez « python server.py » puis ouvrez http://localhost:8000";
+let etat = { etape: 0, total: ETAPES.length, fini: false };
+const fini = () => !!etat.fini;
+const $ = s => document.querySelector(s);
+const app = $("#app");
+
+async function api(chemin, corps) {
+  const r = await fetch("/api/" + chemin, corps === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(d.erreur || "Erreur"), { statut: r.status });
+  return d;
+}
+const memo = { get() { try { return localStorage.getItem(CLE); } catch { return null; } }, set(v) { try { localStorage.setItem(CLE, v); } catch {} } };
+async function demarrer() { const id = memo.get(); if (id) { try { etat = await api("partie/" + id); } catch {} } }
+async function nouvellePartie(rendre = true) {
+  try { etat = await api("partie", {}); memo.set(etat.id); } catch { etat = { etape: 0, total: ETAPES.length, fini: false, erreur: ERR }; }
+  if (rendre) route();
+}
+
+// ===== Accès =====
+const CLE2 = "musee.numerique.acces.v1";
+let ACCES = false; try { ACCES = localStorage.getItem(CLE2) === "1"; } catch {}
+const debloque = () => ACCES || !!etat.fini;
+const debloquer = () => { ACCES = true; try { localStorage.setItem(CLE2, "1"); } catch {} };
+const nbOuvertes = () => debloque() ? ETAPES.length : (etat.etape || 0);
+async function recommencer() { ACCES = false; try { localStorage.removeItem(CLE2); } catch {} await nouvellePartie(false); location.hash = "#portail"; route(); }
+
+// ===== Informations détaillées sur chaque œuvre exposée =====
+const PLUS = {
+  eniac: {
+    detail: "Construit à l'université de Pennsylvanie par J. Presper Eckert et John Mauchly pour l'armée américaine, l'ENIAC servait d'abord à calculer des tables de tir d'artillerie. Il a été présenté au public en février 1946. Pour le programmer, il fallait brancher des câbles et régler des interrupteurs, un travail qui pouvait prendre des jours.",
+    faits: ["Environ 17 500 tubes à vide et près de 27 tonnes", "Environ 5 000 additions par seconde, bien plus vite qu'un calcul à la main", "Il travaillait en décimal, et non en binaire comme nos ordinateurs actuels", "Consommation d'environ 150 kilowatts"],
+    saviez: "Les six premières programmeuses de l'ENIAC étaient des femmes : Kay McNulty, Betty Jennings, Betty Snyder, Marlyn Wescoff, Fran Bilas et Ruth Lichterman." },
+  arpanet: {
+    detail: "Financé par l'agence américaine ARPA, ARPANET reliait des ordinateurs de laboratoires distants grâce à la commutation de paquets : les messages sont découpés en petits blocs qui voyagent indépendamment, puis sont reconstitués à l'arrivée. Le 29 octobre 1969, le premier message part de l'UCLA vers le Stanford Research Institute.",
+    faits: ["Fin 1969, quatre nœuds : UCLA, Stanford Research Institute, UC Santa Barbara et université de l'Utah", "1971 : premier e-mail en réseau, avec l'arobase choisi par Ray Tomlinson", "1er janvier 1983 : passage au protocole TCP/IP, toujours utilisé aujourd'hui"],
+    saviez: "Le tout premier message devait être « LOGIN », mais le système a planté après deux lettres : seul « LO » est arrivé." },
+  web: {
+    detail: "En mars 1989, Tim Berners-Lee, chercheur au CERN, propose un système pour partager des documents liés entre eux. Il crée le langage HTML, le protocole HTTP et les adresses URL, ainsi que le premier navigateur et le premier serveur. Le premier site, info.cern.ch, s'ouvre au public en 1991.",
+    faits: ["Trois piliers : HTML (les pages), HTTP (le transport) et URL (les adresses)", "30 avril 1993 : le CERN place le logiciel du Web dans le domaine public", "1993 : le navigateur Mosaic fait découvrir le Web au grand public"],
+    saviez: "Le Web n'est pas Internet : Internet est le réseau de câbles et de machines, le Web est un service qui circule dessus, comme l'e-mail." },
+  cloud: {
+    detail: "Le cloud consiste à utiliser des serveurs situés dans des centres de données distants, accessibles par Internet, au lieu de stocker et de calculer sur sa propre machine. On paie en général ce que l'on consomme, et on peut augmenter ou réduire les ressources en quelques minutes.",
+    faits: ["Trois grands modèles : IaaS (machines), PaaS (plateforme) et SaaS (logiciel prêt à l'emploi)", "2006 : le lancement d'Amazon Web Services marque le début du cloud public moderne", "Enjeux : souveraineté des données, lieu où sont hébergés les serveurs, consommation d'énergie"],
+    saviez: "Le mot « cloud » vient des schémas réseau où l'on dessinait un nuage pour représenter Internet, sans détailler ce qu'il contenait." },
+  ia: {
+    detail: "Une IA générative apprend à partir d'énormes quantités d'exemples, puis produit de nouveaux contenus : textes, images, musique ou code. Les modèles de langage modernes reposent sur l'architecture « Transformer », publiée en 2017, et ont été révélés au grand public avec ChatGPT, lancé le 30 novembre 2022.",
+    faits: ["Elle prédit la suite la plus probable : elle ne « comprend » pas comme un humain", "Limites : erreurs plausibles (les « hallucinations »), biais des données, questions de droit d'auteur", "Bon réflexe : vérifier les informations importantes auprès de sources fiables"],
+    saviez: "L'article scientifique qui a introduit le Transformer s'intitule « Attention Is All You Need »." },
+  shield: {
+    detail: "La cybersécurité protège les systèmes, les données et les personnes contre les attaques numériques. Beaucoup d'attaques commencent par une erreur humaine, comme un clic sur un faux message ou un mot de passe trop faible : les bons réflexes comptent autant que la technique.",
+    faits: ["Menaces courantes : phishing (hameçonnage), ransomware (rançongiciel), spyware (logiciel espion), trojan (cheval de Troie) et botnet (réseau de machines infectées)", "Double authentification : un second justificatif en plus du mot de passe", "Sauvegardes, règle 3-2-1 : 3 copies, sur 2 supports différents, dont 1 hors site", "Des équipes d'alerte appelées CERT coordonnent la réponse aux incidents"],
+    saviez: "Laisser un mot de passe « en dur » dans le code d'une page est une erreur très fréquente, comme celle du stagiaire distrait de votre défi." },
+  quantum: {
+    detail: "Un ordinateur quantique utilise des qubits, qui peuvent être dans une combinaison de 0 et de 1 (la superposition) et être liés entre eux (l'intrication). Pour certains problèmes précis, comme la factorisation ou la simulation de molécules, il pourrait aller bien plus vite qu'un ordinateur classique.",
+    faits: ["1994 : l'algorithme de Shor montre qu'un grand ordinateur quantique pourrait casser le chiffrement RSA", "Les machines actuelles restent fragiles : les qubits sont sensibles aux perturbations et demandent une correction d'erreurs", "Il ne remplacera pas votre ordinateur : il serait un accélérateur pour des tâches ciblées"],
+    saviez: "Certaines machines quantiques fonctionnent à une température proche du zéro absolu, plus froide que l'espace." },
+  lock: {
+    detail: "Le chiffrement post-quantique regroupe de nouveaux algorithmes conçus pour résister aux ordinateurs quantiques, tout en fonctionnant sur les machines actuelles. En août 2024, l'institut américain NIST a publié ses trois premières normes, à l'issue d'un concours international lancé en 2016.",
+    faits: ["FIPS 203 (ML-KEM) : échange de clés", "FIPS 204 (ML-DSA) et FIPS 205 (SLH-DSA) : signatures numériques", "Menace « récolter maintenant, déchiffrer plus tard » : des données chiffrées volées aujourd'hui pourraient être lues dans le futur", "Les organisations préparent la « crypto-agilité » : pouvoir changer d'algorithme facilement"],
+    saviez: "Le nom ML-KEM vient de CRYSTALS-Kyber, l'un des algorithmes retenus à l'issue du concours." },
+  chip: {
+    detail: "L'Internet des objets désigne tous les objets équipés de capteurs et d'une connexion : montres, caméras, thermostats, compteurs, voitures, capteurs agricoles. Ils collectent des données et peuvent agir, par exemple régler le chauffage ou arroser un champ.",
+    faits: ["Atouts : suivi en temps réel, économies d'énergie, maintenance prédictive", "Risques : mots de passe par défaut, mises à jour rares, respect de la vie privée", "2016 : le botnet Mirai infecte des caméras et des routeurs et lance des attaques massives contre des services en ligne"],
+    saviez: "Ce sont souvent des objets mal protégés qui forment les botnets, ces réseaux de machines infectées pilotées à distance." }
+};
+const blocPlus = k => { const p = PLUS[k]; return p ? `<div class="plus-corps"><p>${p.detail}</p><ul>${p.faits.map(f => `<li>${f}</li>`).join("")}</ul><p class="saviez">💡 <b>Le saviez-vous ?</b> ${p.saviez}</p></div>` : ""; };
+
+const ZC = { passe: "#d9822b", present: "#3aa0ff", futur: "#b04bff" };
+
+function compteurs() {
+  document.querySelectorAll(".nb").forEach(el => {
+    const v = +el.dataset.v, d = +el.dataset.d, t0 = performance.now();
+    (function f(t) {
+      const p = Math.min((t - t0) / 1300, 1), x = v * (1 - Math.pow(1 - p, 3));
+      el.textContent = el.dataset.p + x.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: v >= 10000 }) + el.dataset.s;
+      if (p < 1) requestAnimationFrame(f);
+    })(t0);
+  });
+}
+const hero = (cls, petit, titre, ic) => `<div class="hero ${cls}">${svg(ic)}<div><small>${petit}</small><h1>${titre}</h1></div></div>`;
+const cta = () => `<a class="cta" href="#escape"><b>🔐 Cyber Escape Challenge</b><br>${fini() ? "Mission accomplie : revoir le bilan." : "Le musée a été piraté ! Résolvez 3 énigmes pour rouvrir les archives secrètes."}</a>`;
+
+function entete() {
+  $("#nav").innerHTML = debloque()
+    ? IDS.map(i => `<a href="#${i}">${SALLES[i].icone} ${SALLES[i].nom.replace("Salle du ", "")}</a>`).join("") +
+      `<a href="#visite">🧭 Visite 3D</a><a href="#escape">🔐 Cyber Escape${fini() ? " ✅" : ""}</a>`
+    : `<a href="#portail">🏛️ Portail</a>`;
+  $("#prog").textContent = debloque() ? "🔓 Musée ouvert" : `${nbOuvertes()}/${ETAPES.length} portes`;
+}
+
+function hall() {
+  app.innerHTML = `<section>
+    ${hero("hall", "Exposition permanente", "Musée du Numérique", "chip")}
+    <p>Trois salles racontent l'histoire du numérique : le passé, le présent et le futur. Entrez librement dans chacune, puis relevez le défi du Cyber Escape.</p>
+    <div class="portes">${IDS.map(i => { const s = SALLES[i];
+      return `<a class="porte" style="--zone:${ZC[i]}" href="#${i}"><span class="cad">${s.icone}</span><b>${s.nom}</b><small>${s.titre}</small></a>`; }).join("")}</div>
+    <a class="cta" href="#visite" style="border-color:#3aa0ff"><b style="color:#8fd0ff">🧭 Visite 3D</b><br>Promenez-vous dans le musée comme dans Street View, du passé jusqu'aux archives secrètes.</a>
+    ${cta()}
+    <h2>Frise du numérique</h2>
+    <div class="frise">${FRISE.map(f => `<div><b>${f[0]}</b>${f[1]}</div>`).join("")}</div>
+    <p><button class="sec" id="recom">🔄 Recommencer depuis le portail</button></p></section>`;
+  $("#recom").onclick = recommencer;
+}
+
+function expo(id) {
+  const s = SALLES[id];
+  app.innerHTML = `<section class="salle ${id}"><a class="retour" href="#hall">← Retour au hall</a>
+    ${hero(id, s.nom, s.titre, s.logo)}
+    <h2>Chiffres clés</h2>
+    <div class="chiffres">${s.chiffres.map(c => `<div class="chiffre"><span class="nb" data-v="${c[0]}" data-d="${c[1]}" data-p="${c[2]}" data-s="${c[3]}">0</span><span>${c[4]}</span></div>`).join("")}</div>
+    <p class="note">${s.note}</p>
+    <h2>Les œuvres</h2>
+    <div class="expo">${s.expo.map((e, k) => `<div class="carte" style="animation-delay:${k * .2}s"><div class="ico">${svg(e[3])}</div><div><b>${e[0]}</b> — <strong>${e[1]}</strong><p>${e[2]}</p><details class="plus" open><summary>📖 En savoir plus</summary>${blocPlus(e[3])}</details></div></div>`).join("")}</div>
+    ${cta()}</section>`;
+  compteurs();
+}
+
+async function escape() {
+  if (!etat.id && !etat.erreur) {
+    app.innerHTML = `<section class="salle"><p>Préparation de la mission…</p></section>`;
+    await nouvellePartie(false);
+    if (location.hash !== "#escape") return;
+  }
+  const etapes = `<ol class="etapes">${ETAPES.map((x, i) => `<li class="${i < etat.etape ? "fait" : i === etat.etape ? "actif" : ""}">${i < etat.etape ? "🔓" : "🔒"} ${SALLES[x.salle].nom.replace("Salle du ", "")}<br><small>${x.cat}</small></li>`).join("")}</ol>`;
+  const tete = `<section class="salle"><a class="retour" href="#hall">← Retour au hall</a>${hero("escape", "Cyber Escape Challenge", "Le Gardien du Futur", "shield")}<p>${MISSION}</p>${etapes}`;
+  if (etat.erreur) {
+    app.innerHTML = tete + `<div class="enigme">${etat.erreur}</div><p><button id="retry">Réessayer</button></p></section>`;
+    $("#retry").onclick = () => { etat.erreur = null; route(); };
+    return;
+  }
+  if (etat.fini) {
+    const min = Math.max(1, Math.round(etat.duree_s / 60));
+    app.innerHTML = tete + `<div class="victoire">🏆 Mission accomplie ! Le système est repris en main et les archives sont rouvertes.</div>
+      <p class="cles">${etat.cles.join("  ·  ")}</p>
+      <p style="text-align:center">Temps : ${min} min · Indices utilisés : ${etat.indices_utilises}</p>
+      <p style="text-align:center"><button class="sec" id="reset">🔄 Rejouer avec de nouvelles énigmes</button></p></section>`;
+    $("#reset").onclick = () => nouvellePartie(true);
+    return;
+  }
+  const e = etat.enigme;
+  app.innerHTML = tete + `<div class="cadenas" id="cad">🔒</div>
+    <h2 style="text-align:center">${e.titre} <span class="cat">${e.cat}</span></h2>
+    <div class="enigme">${e.enigme}</div>
+    <form id="f" autocomplete="off"><input name="r" placeholder="Votre réponse" required>
+      <button>Déverrouiller</button><button type="button" class="sec" id="ind">💡 Indice</button></form>
+    <ul id="ind-liste"></ul><p id="ret" aria-live="polite"></p>
+    <p><button type="button" class="sec" id="nouvelle">🔄 Nouvelle partie (nouvelles énigmes)</button></p></section>`;
+  const liste = () => { $("#ind-liste").innerHTML = etat.indices.map(t => `<li>${t}</li>`).join(""); };
+  liste();
+  $("#nouvelle").onclick = () => nouvellePartie(true);
+  $("#ind").onclick = async () => { try { etat = { ...etat, ...(await api("indice", { id: etat.id })) }; liste(); } catch {} };
+  $("#f").onsubmit = async ev => {
+    ev.preventDefault();
+    const ret = $("#ret"), cad = $("#cad");
+    try {
+      const d = await api("verifier", { id: etat.id, reponse: new FormData(ev.target).get("r") });
+      if (d.correct) {
+        etat = d; entete();
+        cad.textContent = "🔓"; cad.className = "cadenas ouvre";
+        ret.className = "ok"; ret.textContent = "✅ Verrou ouvert !";
+        setTimeout(route, 1200);
+      } else {
+        cad.classList.remove("shake"); void cad.offsetWidth; cad.classList.add("shake");
+        ret.className = "ko"; ret.textContent = "❌ Code incorrect. Regardez de plus près…";
+      }
+    } catch (er) {
+      ret.className = "ko";
+      ret.textContent = er.statut === 404 ? "Partie introuvable (serveur redémarré). Cliquez sur « Nouvelle partie »." : er.statut === 429 ? "Doucement, un essai à la fois !" : ERR;
+    }
+  };
+}
+
+// ===== PORTAIL =====
+function portail() {
+  const ouvert = debloque();
+  const colonnes = [85, 140, 195, 405, 460, 515].map(x => `<g fill="#cfc7b2"><rect x="${x - 4}" y="142" width="38" height="12"/><rect x="${x}" y="154" width="30" height="176"/><rect x="${x - 4}" y="330" width="38" height="12"/>
+    <path d="M${x + 8} 156v172M${x + 15} 156v172M${x + 22} 156v172" stroke="#a89f8a" stroke-width="2"/></g>`).join("");
+  app.innerHTML = `<section class="portail"><div class="facade" id="facade">
+      <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Façade du Musée du Numérique">
+        <defs><linearGradient id="pierre" x1="0" x2="1"><stop offset="0" stop-color="#ddd6c4"/><stop offset="1" stop-color="#a89f8a"/></linearGradient>
+          <radialGradient id="lueur"><stop offset="0" stop-color="#fff0b0"/><stop offset="1" stop-color="#ff9a3c"/></radialGradient></defs>
+        <circle cx="520" cy="55" r="22" fill="#fff6d6"/><circle cx="530" cy="49" r="20" fill="#0d1428"/>
+        <polygon points="60,122 300,28 540,122" fill="url(#pierre)" stroke="#8d846f" stroke-width="3"/>
+        <polygon points="115,114 300,46 485,114" fill="#c4bca6"/>
+        <text x="300" y="100" text-anchor="middle" font-family="Georgia,serif" font-size="21" letter-spacing="3" fill="#4a4333">MUSÉE DU NUMÉRIQUE</text>
+        <rect x="60" y="122" width="480" height="20" fill="url(#pierre)"/>
+        <rect x="60" y="142" width="480" height="200" fill="#b3ab96"/>
+        <rect x="232" y="190" width="136" height="152" fill="url(#lueur)"/>
+        <g id="porteMusee" tabindex="0" role="button" aria-label="Entrer dans le musée">
+          <g class="vantail g"><rect x="232" y="190" width="68" height="152" fill="#3a2a1c" stroke="#1d150d" stroke-width="3"/><circle cx="290" cy="270" r="4" fill="#d9a441"/></g>
+          <g class="vantail d"><rect x="300" y="190" width="68" height="152" fill="#3a2a1c" stroke="#1d150d" stroke-width="3"/><circle cx="310" cy="270" r="4" fill="#d9a441"/></g>
+          <rect x="228" y="186" width="144" height="160" fill="#fff" fill-opacity="0"/>
+        </g>
+        <path d="M232 190a68 40 0 0 1 136 0" fill="#2a1d12" pointer-events="none"/>
+        ${colonnes}
+        <rect class="halo" x="228" y="186" width="144" height="160" rx="6" fill="none" stroke="#ffd37a" stroke-width="3" pointer-events="none"/>
+        <rect x="40" y="342" width="520" height="14" fill="#d8d0bb"/><rect x="25" y="356" width="550" height="14" fill="#cfc7b2"/><rect x="10" y="370" width="580" height="14" fill="#c4bca6"/>
+        <rect x="-3000" y="384" width="6600" height="900" fill="#141a28"/>
+        <rect x="150" y="300" width="8" height="40" fill="#222"/><circle cx="154" cy="296" r="7" fill="#ffd37a"/>
+        <rect x="446" y="300" width="8" height="40" fill="#222"/><circle cx="450" cy="296" r="7" fill="#ffd37a"/>
+      </svg>
+      <div class="haut">${ouvert ? "✅ Les trois salles sont ouvertes : le musée vous attend." : "🔒 Le système du musée a été piraté : toutes les salles sont verrouillées."}</div>
+      <div class="bas">👆 Cliquez sur la porte du musée pour ${ouvert ? "entrer" : "entrer dans le couloir"}</div>
+      <button id="plein" title="Plein écran du navigateur" aria-label="Plein écran">⛶</button>
+    </div></section>`;
+  const entrer = () => {
+    const f = $("#facade"); if (f.classList.contains("ouvre")) return;
+    f.classList.add("ouvre");
+    setTimeout(() => { location.hash = ouvert ? "#hall" : "#couloir"; }, 1500);
+  };
+  $("#porteMusee").onclick = entrer;
+  $("#porteMusee").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); entrer(); } };
+  $("#plein").onclick = () => { try { document.documentElement.requestFullscreen(); } catch {} };
+}
+
+// ===== Panneau d'énigme =====
+function montrerEnigme(cont, rappels) {
+  const e = etat.enigme; cont.style.display = "block";
+  cont.innerHTML = `<button id="fermer2">✕</button><h3>${e.titre} <span class="cat">${e.cat}</span></h3>
+    <div class="enigme">${e.enigme}</div>
+    <form id="f2" autocomplete="off"><input name="r" placeholder="Votre réponse" required>
+      <button>Déverrouiller</button><button type="button" class="sec" id="ind2">💡 Indice</button></form>
+    <ul id="ind-liste2"></ul><p id="ret2" aria-live="polite"></p>`;
+  const liste = () => { $("#ind-liste2").innerHTML = etat.indices.map(t => `<li>${t}</li>`).join(""); };
+  liste();
+  $("#fermer2").onclick = () => { cont.style.display = "none"; };
+  $("#ind2").onclick = async () => { try { etat = { ...etat, ...(await api("indice", { id: etat.id })) }; liste(); } catch {} };
+  $("#f2").onsubmit = async ev => {
+    ev.preventDefault();
+    const ret = $("#ret2");
+    try {
+      const d = await api("verifier", { id: etat.id, reponse: new FormData(ev.target).get("r") });
+      if (d.correct) {
+        etat = d; entete(); ret.className = "ok"; ret.textContent = "✅ Verrou ouvert !";
+        setTimeout(() => { cont.style.display = "none"; rappels.succes(d); }, 900);
+      } else { ret.className = "ko"; ret.textContent = "❌ Code incorrect. Regardez de plus près…"; }
+    } catch (er) {
+      if (er.statut === 404) { await nouvellePartie(false); cont.style.display = "none"; rappels.perdu(); return; }
+      ret.className = "ko"; ret.textContent = er.statut === 429 ? "Doucement, un essai à la fois !" : ERR;
+    }
+  };
+}
+
+// ===== COULOIR D'ENTRÉE 3D =====
+function charger3D(cb) {
+  if (window.THREE) return cb();
+  const sc = document.createElement("script");
+  sc.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+  sc.onload = cb;
+  sc.onerror = () => { const m = $("#msg3d"); if (m) m.textContent = "Impossible de charger Three.js : vérifiez votre connexion Internet."; };
+  document.head.append(sc);
+}
+const PORTES_C = [{ x: -4.4, z: -9, cote: -1 }, { x: 4.4, z: -21, cote: 1 }, { x: -4.4, z: -32, cote: -1 }];
+function couloir() {
+  app.innerHTML = `<section class="v3d"><div id="scene3d">
+    <div id="hud">${ETAPES.map((x, i) => { const p = PORTES_C[i]; return `<button data-i="${i}" data-x="${p.cote}" data-go="${p.z}" data-yaw="${-p.cote * Math.PI / 2}">${SALLES[x.salle].icone} ${SALLES[x.salle].nom.replace("Salle du ", "")}</button>`; }).join("")}</div>
+    <div id="aide">Z Q S D (ou W A S D) : marcher · ← → tourner · glisser : regarder · cliquer sur une porte : l'ouvrir · cliquer sur une œuvre : l'agrandir</div>
+    <div id="pad"><button id="btnF">▲</button><div><button id="btnL">◀</button><button id="btnB">▼</button><button id="btnR">▶</button></div></div>
+    <div id="fiche"></div><div id="detail"></div><div id="enigme3d"></div><div id="msg3d">Chargement de la 3D…</div></div>
+    <p class="note">Le système du musée est verrouillé : avancez dans le couloir, chaque porte s'ouvre en résolvant son énigme, dans l'ordre. Derrière chaque porte, entrez dans la salle pour voir les œuvres de près et les agrandir.</p></section>`;
+  charger3D(demarrerCouloir);
+}
+
+function demarrerCouloir() {
+  const cont = $("#scene3d"); if (!cont) return;
+  $("#msg3d").remove();
+  const W = () => cont.clientWidth, H = () => cont.clientHeight;
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(W(), H());
+  renderer.domElement.style.cssText = "display:block;touch-action:none;cursor:grab";
+  cont.prepend(renderer.domElement);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e14); scene.fog = new THREE.Fog(0x0b0e14, 12, 46);
+  const cam = new THREE.PerspectiveCamera(70, W() / H(), .1, 100); cam.rotation.order = "YXZ";
+  const M = (c, e) => new THREE.MeshStandardMaterial({ color: c, emissive: e || 0, roughness: .45, metalness: .25 });
+  const B = o => new THREE.MeshBasicMaterial(o);
+  const css = c => "#" + c.toString(16).padStart(6, "0");
+  const plan = (w, h, mat, x, y, z, rx, ry, parent) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, 0); (parent || scene).add(m); return m; };
+  const boite = (w, h, d, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); (parent || scene).add(m); return m; };
+  const texte = (txt, w, h, fg, bg, px, bord) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d");
+    g.fillStyle = bg; g.fillRect(0, 0, w, h); if (bord) { g.strokeStyle = bord; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8); }
+    g.fillStyle = fg; g.font = `bold ${px}px Georgia`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, w / 2, h / 2); return new THREE.CanvasTexture(c); };
+  function modele(k) {
+    const g = new THREE.Group();
+    const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x || 0, y || 0, z || 0); g.add(o); return o; };
+    const lien = (a, b) => g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]), new THREE.LineBasicMaterial({ color: 0x66ccff })));
+    if (k === "eniac") { add(new THREE.BoxGeometry(1.4, 1.2, .6), M(0x555a66)); for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j++) add(new THREE.BoxGeometry(.14, .14, .05), M(0x222222, 0x33ff77), -.5 + j * .25, -.35 + i * .35, .33); }
+    else if (k === "arpanet") { const P = [[-.6, .5, 0], [.6, .5, 0], [-.6, -.5, 0], [.6, -.5, 0]]; P.forEach(p => add(new THREE.SphereGeometry(.18, 16, 12), M(0x66ccff, 0x113355), p[0], p[1], p[2])); lien(P[0], P[1]); lien(P[2], P[3]); lien(P[0], P[2]); lien(P[1], P[3]); lien(P[0], P[3]); }
+    else if (k === "web") { add(new THREE.SphereGeometry(.7, 24, 16), new THREE.MeshBasicMaterial({ color: 0x3aa0ff, wireframe: true })); add(new THREE.SphereGeometry(.45, 16, 12), M(0x1f6fb2, 0x0a2a4a)); }
+    else if (k === "cloud") { [[0, 0, 0, .5], [-.5, -.1, 0, .38], [.5, -.1, 0, .38], [-.2, .3, .1, .35], [.25, .28, 0, .32]].forEach(c => add(new THREE.SphereGeometry(c[3], 16, 12), M(0xffffff, 0x334455), c[0], c[1], c[2])); }
+    else if (k === "ia") { const cols = [[-.7, [.4, -.4]], [0, [.7, 0, -.7]], [.7, [.4, -.4]]], pts = []; cols.forEach(c => { const l = []; c[1].forEach(y => { add(new THREE.SphereGeometry(.12, 12, 10), M(0xffd37a, 0x553300), c[0], y, 0); l.push([c[0], y, 0]); }); pts.push(l); }); for (let i = 0; i < 2; i++) pts[i].forEach(a => pts[i + 1].forEach(b => lien(a, b))); }
+    else if (k === "shield") { add(new THREE.CylinderGeometry(.75, .4, .15, 6), M(0x2f8f5b, 0x0a3a22)).rotation.x = Math.PI / 2; add(new THREE.BoxGeometry(.5, .12, .08), M(0xffffff, 0x88ffbb), 0, 0, .1); }
+    else if (k === "quantum") { [0, Math.PI / 3, 2 * Math.PI / 3].forEach(a => add(new THREE.TorusGeometry(.7, .025, 8, 40), M(0xb04bff, 0x4a1a77)).rotation.set(a, a / 2, 0)); add(new THREE.SphereGeometry(.12, 12, 10), M(0xffffff, 0xffffff)); }
+    else if (k === "lock") { add(new THREE.BoxGeometry(1, .8, .4), M(0xd9a441), 0, -.2, 0); add(new THREE.TorusGeometry(.32, .07, 10, 20, Math.PI), M(0xcccccc), 0, .2, 0); }
+    else { add(new THREE.BoxGeometry(1, 1, .12), M(0x222a33)); add(new THREE.BoxGeometry(.5, .5, .16), M(0x111111, 0x00c46a)); for (let i = 0; i < 4; i++) { const p = -.36 + i * .24; [[p, .58], [p, -.58]].forEach(q => add(new THREE.BoxGeometry(.08, .18, .05), M(0xcccccc), q[0], q[1], 0)); [[.58, p], [-.58, p]].forEach(q => add(new THREE.BoxGeometry(.18, .08, .05), M(0xcccccc), q[0], q[1], 0)); } }
+    return g;
+  }
+
+  const ZF = -38, LONG = 42, ZC0 = -17, RD = 8, RW = 8, COUL = [0xd9822b, 0x3aa0ff, 0xb04bff];
+  const carreau = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d");
+    g.fillStyle = "#1c1f26"; g.fillRect(0, 0, 128, 128); g.fillStyle = "#2c313b"; g.fillRect(3, 3, 122, 122);
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4.5, 21); return t; })();
+  plan(9, LONG, new THREE.MeshStandardMaterial({ map: carreau, roughness: .3, metalness: .25 }), 0, 0, ZC0, -Math.PI / 2);
+  plan(2.4, LONG, M(0x7a1f2b), 0, .012, ZC0, -Math.PI / 2);
+
+  const mur = (cote, h, yc, x, mat, linteau) => {
+    const trous = PORTES_C.filter(p => p.cote === cote).map(p => p.z).sort((a, b) => b - a); let cur = 4;
+    const seg = (a, b) => { if (a - b > .01) plan(a - b, h, mat, x, yc, (a + b) / 2, 0, -cote * Math.PI / 2); };
+    trous.forEach(z => { seg(cur, z + 1.8); if (linteau) plan(3.6, .8, mat, x, 4.6, z, 0, -cote * Math.PI / 2); cur = z - 1.8; }); seg(cur, ZF); };
+  mur(-1, 5, 2.5, -4.5, M(0xe8e2d4), true); mur(1, 5, 2.5, 4.5, M(0xe8e2d4), true);
+  mur(-1, 1.2, .6, -4.47, M(0x3a3226)); mur(1, 1.2, .6, 4.47, M(0x3a3226));
+  plan(9, LONG, M(0x15181f), 0, 5, ZC0, Math.PI / 2); plan(9, 5, M(0xe8e2d4), 0, 2.5, ZF); plan(9, 5, M(0xe8e2d4), 0, 2.5, 4, 0, Math.PI);
+  plan(4.6, .9, B({ map: texte("🔐 Archives secrètes", 640, 128, "#ffd37a", "#14181f", 60, "#b8862b") }), 0, 3, ZF + .03);
+  for (let z = 0; z >= -36; z -= 6) {
+    [-1, 1].forEach(sd => { if (!PORTES_C.some(p => p.cote === sd && Math.abs(p.z - z) < 2.8)) boite(.5, 5, .5, M(0xd8d0bd), sd * 4.25, 2.5, z); });
+    boite(9, .25, .4, M(0x1c2028), 0, 4.88, z); plan(2.4, .3, B({ color: 0xfff3d6 }), 0, 4.97, z - 3, Math.PI / 2);
+  }
+  scene.add(new THREE.AmbientLight(0xffffff, .5)); scene.add(new THREE.HemisphereLight(0xbfd8ff, 0x332211, .3));
+  const alarme = new THREE.PointLight(0xff3030, 1, 20); alarme.position.set(0, 4.5, -14); scene.add(alarme);
+
+  const cibles = [], portes = [], ex = [];
+  ETAPES.forEach((et, i) => {
+    const s = SALLES[et.salle], P = PORTES_C[i], zn = COUL[i], g = new THREE.Group();
+    g.position.set(P.x, 0, P.z); g.rotation.y = -P.cote * Math.PI / 2; scene.add(g);
+    const marque = m => { m.userData.porte = i; cibles.push(m); return m; };
+    marque(boite(.3, 4.2, .4, M(0x1c2028), -1.95, 2.1, 0, g)); marque(boite(.3, 4.2, .4, M(0x1c2028), 1.95, 2.1, 0, g)); marque(boite(4.2, .3, .4, M(0x1c2028), 0, 4.05, 0, g));
+    boite(.07, 3.7, .07, B({ color: zn }), -1.78, 1.85, .2, g); boite(.07, 3.7, .07, B({ color: zn }), 1.78, 1.85, .2, g); boite(3.63, .07, .07, B({ color: zn }), 0, 3.9, .2, g);
+    const feuille = sens => { const gr = new THREE.Group(); gr.position.set(sens * 1.8, 0, .1); g.add(gr);
+      marque(boite(1.8, 3.7, .2, M(0x2a303b), -sens * .9, 1.85, 0, gr)); boite(.1, 3.2, .22, B({ color: zn }), -sens * .9, 1.85, 0, gr); return gr; };
+    const g1 = feuille(-1), g2 = feuille(1);
+    const lock = marque(plan(1.1, 1.1, B({ map: texte("🔒", 128, 128, "#ffffff", "rgba(0,0,0,0)", 90), transparent: true }), 0, 1.85, .3, 0, 0, g));
+    plan(4.2, .85, B({ map: texte(`${s.icone} ${s.nom}`, 512, 104, "#ffffff", "#14181f", 50, css(zn)) }), 0, 4.75, .2, 0, 0, g);
+    const lum = new THREE.PointLight(zn, .4, 14); lum.position.set(P.x - P.cote * 3, 2.6, P.z); scene.add(lum);
+
+    const cx = P.cote * (4.5 + RD / 2), fx = P.cote * (4.5 + RD), ryF = -P.cote * Math.PI / 2;
+    plan(RD, RW, M(0x23262e), cx, 0, P.z, -Math.PI / 2);
+    plan(RD * .6, RW * .7, B({ color: zn, transparent: true, opacity: .16 }), cx, .012, P.z, -Math.PI / 2);
+    plan(RW, 5, M(0xe8e2d4), fx, 2.5, P.z, 0, ryF);
+    plan(RD, 5, M(0xe8e2d4), cx, 2.5, P.z - RW / 2); plan(RD, 5, M(0xe8e2d4), cx, 2.5, P.z + RW / 2, 0, Math.PI);
+    plan(RD, RW, M(0x15181f), cx, 5, P.z, Math.PI / 2);
+    plan(RD, .1, B({ color: zn }), cx, 3.2, P.z - RW / 2 + .03); plan(RD, .1, B({ color: zn }), cx, 3.2, P.z + RW / 2 - .03, 0, Math.PI);
+    plan(5, .95, B({ map: texte(`${s.icone} ${s.nom}`, 640, 120, "#ffffff", "#14181f", 56, css(zn)) }), fx - P.cote * .03, 3.9, P.z, 0, ryF);
+    const rl = new THREE.PointLight(zn, 0, 18); rl.position.set(cx, 4.2, P.z); scene.add(rl);
+    s.expo.forEach((e, k) => {
+      const x = P.cote * (4.5 + [3, 3, 6][k]), z = P.z + [-2.6, 2.6, 0][k];
+      const ombre = new THREE.Mesh(new THREE.CircleGeometry(1.2, 24), B({ color: 0x000000, transparent: true, opacity: .4 })); ombre.rotation.x = -Math.PI / 2; ombre.position.set(x, .015, z); scene.add(ombre);
+      boite(1.9, .12, 1.9, M(0x1c2028), x, .06, z);
+      const ped = boite(0, 0, 0, M(0xf2efe8), x, .57, z); ped.geometry = new THREE.CylinderGeometry(.7, .8, .9, 24); scene.add(ped);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(.78, .025, 8, 40), B({ color: zn })); ring.rotation.x = Math.PI / 2; ring.position.set(x, 1.03, z); scene.add(ring);
+      const faisceau = new THREE.Mesh(new THREE.ConeGeometry(1.1, 4, 24, 1, true), B({ color: zn, transparent: true, opacity: .09, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })); faisceau.position.set(x, 2.95, z); scene.add(faisceau);
+      const m = modele(e[3]); m.position.set(x, 1.75, z); scene.add(m);
+      const lab = plan(2.4, .5, B({ map: texte(e[1], 384, 80, "#ffd37a", "#14181f", 34, css(zn)) }), x, 2.95, z);
+      ex.push({ id: et.salle, k, e, x, z, m, lab, ped, ring, porte: i, cote: P.cote, pz: P.z });
+    });
+    portes.push({ i, px: P.x, pz: P.z, cote: P.cote, g1, g2, lock, lum, rl, ouv: 0 });
+  });
+
+  const pos = { x: 0, z: 2 }, keys = {}; let yaw = 0, pitch = 0, cible = null, drag = null, dist = 0, raf, last = performance.now(), toast = 0, courant = null, survol = null, survolO = null, foc = null;
+  const rc = new THREE.Raycaster(), mouse = new THREE.Vector2();
+  const kd = e => { if (e.target.tagName === "INPUT") return; if (e.code === "Escape" && foc) fermer(); keys[e.code] = true; if (e.code.startsWith("Arrow")) e.preventDefault(); };
+  const ku = e => { keys[e.code] = false; };
+  const rs = () => { renderer.setSize(W(), H()); cam.aspect = W() / H(); cam.updateProjectionMatrix(); };
+  window.addEventListener("keydown", kd); window.addEventListener("keyup", ku); window.addEventListener("resize", rs);
+  const cv = renderer.domElement, fiche = $("#fiche"), panneau = $("#enigme3d"), detail = $("#detail");
+  const message = t => { fiche.innerHTML = t; fiche.style.display = "block"; toast = Date.now() + 2800; courant = "toast"; };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  const valide = (x, z) => {
+    const ax = Math.abs(x), sg = Math.sign(x);
+    if (ax <= 3.8) return z >= -36 && z <= 3;
+    const p = portes.find(q => q.cote === sg && q.ouv > .4); if (!p) return false;
+    if (ax <= 5.2) return Math.abs(z - p.pz) <= 1.6;
+    return ax <= 4.5 + RD - .7 && Math.abs(z - p.pz) <= RW / 2 - .6;
+  };
+  const pickMeshes = (liste, rec) => { const hit = rc.intersectObjects(liste, rec)[0]; return hit ? hit.object : null; };
+  const viser = e => { const r = cv.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); rc.setFromCamera(mouse, cam); };
+  const pick = e => { viser(e); const o = pickMeshes(cibles, false); return o ? o.userData.porte : null; };
+  const pickExpo = e => {
+    if (Math.abs(pos.x) <= 3.6) return null; viser(e);
+    const liste = ex.filter(o => o.cote === Math.sign(pos.x)); let ob = pickMeshes(liste.reduce((t, o) => t.concat([o.m, o.ped]), []), true);
+    while (ob && !liste.some(o => o.m === ob || o.ped === ob)) ob = ob.parent;
+    return ob ? liste.find(o => o.m === ob || o.ped === ob) : null; };
+
+  const nom = i => SALLES[ETAPES[i].salle].nom;
+  const fermer = () => { if (foc) foc.o.m.rotation.x = 0; foc = null; detail.style.display = "none"; courant = "reset"; };
+  const ouvrirExpo = o => { const vx = o.cote * 4.6 - o.x, vz = o.pz - o.z, d = Math.hypot(vx, vz) || 1, tx = o.x + vx / d * 2.4, tz = o.z + vz / d * 2.4;
+    foc = { o, tx, tz, yaw: Math.atan2(-(o.x - tx), -(o.z - tz)) }; cible = null;
+    detail.innerHTML = `<button id="fermer">✕</button><small>${nom(o.porte)} · ${o.e[0]}</small><h3>${o.e[1]}</h3><p>${o.e[2]}</p>${blocPlus(o.e[3])}<p class="astuce">🖱️ Glissez pour faire tourner l'objet · Échap pour fermer</p><a href="#${o.id}">Voir la salle en 2D →</a>`;
+    detail.style.display = "block"; $("#fermer").onclick = fermer; };
+  const fin = () => { debloquer(); entete(); panneau.style.display = "block";
+    panneau.innerHTML = `<h3>🏆 Les trois portes sont ouvertes !</h3><p>Le système du musée est repris en main. Visitez les salles ici, ou entrez dans le musée pour les parcourir librement.</p><p><button id="entrer2">Entrer dans le musée →</button> <button class="sec" id="rester">Rester dans le couloir</button></p>`;
+    $("#entrer2").onclick = () => { location.hash = "#hall"; }; $("#rester").onclick = () => { panneau.style.display = "none"; }; };
+
+  async function ouvrirPorte(i) {
+    const n = nbOuvertes();
+    if (i < n) {
+      const p = portes[i];
+      cible = { x: p.cote * 7.2, z: p.pz, yaw: -p.cote * Math.PI / 2 };
+      return message(`✅ ${nom(i)} est ouverte : vous entrez dans la salle pour voir les œuvres.`);
+    }
+    if (i > n) return message(`🔒 Cette porte s'ouvrira après ${nom(n)}.`);
+    if (!etat.id) await nouvellePartie(false);
+    if (etat.erreur) return message(ERR);
+    montrerEnigme(panneau, {
+      succes: d => {
+        const p = portes[i];
+        cible = { x: p.cote * 7.2, z: p.pz, yaw: -p.cote * Math.PI / 2 };
+        if (d.fini) fin();
+        else message(`🔓 ${nom(i)} est ouverte ! Bienvenue dans la salle, cliquez sur une œuvre pour l'observer.`);
+      },
+      perdu: () => message("Le serveur a redémarré : nouvelle partie, les portes se referment.")
+    });
+  }
+
+  cv.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; dist = 0; cv.style.cursor = "grabbing"; });
+  window.addEventListener("pointerup", e => {
+    if (drag && dist < 6 && e.target === cv) {
+      const o = pickExpo(e); if (o) ouvrirExpo(o);
+      else { const i = pick(e); if (i !== null) ouvrirPorte(i); else if (foc) fermer(); } }
+    drag = null; cv.style.cursor = "grab"; ["btnF", "btnB", "btnL", "btnR"].forEach(k => keys[k] = false); });
+  cv.addEventListener("pointermove", e => {
+    if (!drag) { survolO = pickExpo(e); survol = survolO ? null : pick(e); cv.style.cursor = (survolO || survol !== null) ? "pointer" : "grab"; return; }
+    const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; dist += Math.abs(dx) + Math.abs(dy);
+    if (foc) { foc.o.m.rotation.y += dx * .012; foc.o.m.rotation.x = clamp(foc.o.m.rotation.x + dy * .008, -1, 1); }
+    else { yaw -= dx * .004; pitch = clamp(pitch - dy * .003, -.6, .6); }
+    drag = [e.clientX, e.clientY]; });
+  ["btnF", "btnB", "btnL", "btnR"].forEach(k => $("#" + k).addEventListener("pointerdown", e => { e.stopPropagation(); keys[k] = true; }));
+  document.querySelectorAll("#hud button").forEach(b => b.onclick = () => {
+    fermer(); const p = portes[+b.dataset.i];
+    cible = p && p.ouv > .4 ? { x: p.cote * 7.2, z: p.pz, yaw: -p.cote * Math.PI / 2 } : { x: +b.dataset.x, z: +b.dataset.go, yaw: +b.dataset.yaw }; });
+  message("Avancez dans le couloir : les trois portes sont réparties de chaque côté. Cliquez sur une porte pour résoudre son énigme.");
+
+  function boucle(t) {
+    raf = requestAnimationFrame(boucle);
+    const dt = Math.min((t - last) / 1000, .05); last = t;
+    const f = (keys.KeyW || keys.ArrowUp || keys.btnF ? 1 : 0) - (keys.KeyS || keys.ArrowDown || keys.btnB ? 1 : 0), s = (keys.KeyD || keys.btnR ? 1 : 0) - (keys.KeyA || keys.btnL ? 1 : 0);
+    yaw += ((keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0)) * 1.6 * dt;
+    if (f || s) {
+      cible = null; if (foc) fermer();
+      const dx = (-Math.sin(yaw) * f + Math.cos(yaw) * s) * 3.4 * dt, dz = (-Math.cos(yaw) * f - Math.sin(yaw) * s) * 3.4 * dt;
+      if (valide(pos.x + dx, pos.z)) pos.x += dx; if (valide(pos.x, pos.z + dz)) pos.z += dz; }
+    const k = Math.min(dt * 4, 1);
+    if (cible) { pos.x += (cible.x - pos.x) * k; pos.z += (cible.z - pos.z) * k; yaw += ((cible.yaw || 0) - yaw) * k; if (Math.hypot(cible.x - pos.x, cible.z - pos.z) < .08) cible = null; }
+    if (foc) { pos.x += (foc.tx - pos.x) * k; pos.z += (foc.tz - pos.z) * k; let d = foc.yaw - yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); yaw += d * k; pitch -= pitch * k; }
+    ex.forEach(o => { const dx = pos.x - o.x, dz = pos.z - o.z, d = Math.hypot(dx, dz); if (d < 1.3 && d > 0) { pos.x = o.x + dx / d * 1.3; pos.z = o.z + dz / d * 1.3; } });
+    if (!valide(pos.x, pos.z)) { pos.x = clamp(pos.x, -3.6, 3.6); pos.z = clamp(pos.z, -36, 3); }
+    cam.position.set(pos.x, 1.7 + ((f || s) ? Math.sin(t / 110) * .03 : 0), pos.z); cam.rotation.set(pitch, yaw, 0);
+
+    const n = nbOuvertes();
+    portes.forEach(p => {
+      p.ouv += ((p.i < n ? 1 : 0) - p.ouv) * Math.min(dt * 2.2, 1);
+      p.g1.rotation.y = -p.ouv * 1.5; p.g2.rotation.y = p.ouv * 1.5; p.lock.visible = p.ouv < .5;
+      p.lock.scale.setScalar(1 + (survol === p.i ? .18 : 0) + Math.sin(t / 300) * .03); p.lum.intensity = .4 + p.ouv * 1.2; p.rl.intensity = p.ouv * 1.3; });
+    ex.forEach(o => { const on = foc && foc.o === o; if (!on) o.m.rotation.y += dt * .7;
+      o.m.scale.setScalar(o.m.scale.x + ((on ? 1.7 : o === survolO ? 1.12 : 1) - o.m.scale.x) * Math.min(dt * 5, 1));
+      o.m.position.y = 1.75 + (o.m.scale.x - 1) * .75; o.lab.position.y = 2.95 + (o.m.scale.x - 1) * .9; o.lab.lookAt(cam.position.x, o.lab.position.y, cam.position.z); o.ring.scale.setScalar(1 + Math.sin(t / 400 + o.x) * .03); });
+    alarme.intensity = n >= ETAPES.length ? 0 : .8 + Math.sin(t / 250) * .6;
+
+    if (Date.now() > toast) {
+      const dedans = Math.abs(pos.x) > 4.5; let best = null, bd = 3.6, porte = null, pd = 6;
+      if (dedans) ex.forEach(o => { const d = Math.hypot(o.x - pos.x, o.z - pos.z); if (o.cote === Math.sign(pos.x) && d < bd) { bd = d; best = o; } });
+      else portes.forEach(p => { const d = Math.hypot(p.px - pos.x, p.pz - pos.z); if (d < pd) { pd = d; porte = p; } });
+      const cle = foc ? "foc" : best ? "e" + best.porte + best.k : porte ? "p" + porte.i : null;
+      if (cle !== courant) {
+        courant = cle; fiche.style.display = cle && cle !== "foc" ? "block" : "none";
+        if (cle === "foc") { }
+        else if (best) fiche.innerHTML = `<b>${best.e[0]}</b> · ${best.e[1]}<p>${best.e[2]}</p><p><i>👆 Cliquez sur l'œuvre pour l'agrandir</i></p>`;
+        else if (porte) fiche.innerHTML = `<b>${nom(porte.i)}</b> : ${porte.i < n ? "ouverte ✅<p><i>Entrez ou cliquez sur la porte pour entrer dans la salle</i></p>" : porte.i === n ? "verrouillée 🔒<p><i>👆 Cliquez sur la porte pour résoudre l'énigme</i></p>" : "verrouillée 🔒<p>Ouvrez d'abord " + nom(n) + ".</p>"}`;
+      }
+    }
+    renderer.render(scene, cam);
+  }
+  rs(); raf = requestAnimationFrame(boucle);
+  window.stop3d = () => { cancelAnimationFrame(raf); window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); window.removeEventListener("resize", rs); renderer.dispose(); };
+}
+
+// ===== VISITE 3D =====
+function visite() {
+  app.innerHTML = `<section class="v3d"><div id="scene3d">
+    <div id="hud"><button data-go="-4">📜 Passé</button><button data-go="-24">💻 Présent</button><button data-go="-44">🚀 Futur</button><button data-go="-58">🔐 Archives</button></div>
+    <canvas id="mini" width="84" height="236"></canvas>
+    <div id="aide">Z Q S D (ou W A S D) : avant, gauche, arrière, droite · ← → tourner · glisser : regarder · cliquer sur une œuvre : l'agrandir</div>
+    <div id="pad"><button id="btnF">▲</button><div><button id="btnL">◀</button><button id="btnB">▼</button><button id="btnR">▶</button></div></div>
+    <div id="fiche"></div><div id="detail"></div><div id="msg3d">Chargement de la 3D…</div></div>
+    <p class="note">Promenade en vue à la première personne : approchez-vous d'une œuvre pour lire sa fiche. La porte des archives s'ouvre quand le Cyber Escape est réussi.</p></section>`;
+  if (window.THREE) return demarrer3D();
+  const sc = document.createElement("script");
+  sc.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+  sc.onload = demarrer3D;
+  sc.onerror = () => { const m = $("#msg3d"); if (m) m.textContent = "Impossible de charger Three.js : vérifiez votre connexion Internet."; };
+  document.head.append(sc);
+}
+
+function demarrer3D() {
+  const cont = $("#scene3d"); if (!cont) return;
+  $("#msg3d").remove();
+  const W = () => cont.clientWidth, H = () => cont.clientHeight;
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(W(), H());
+  renderer.domElement.style.cssText = "display:block;touch-action:none;cursor:grab";
+  cont.prepend(renderer.domElement);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e14); scene.fog = new THREE.Fog(0x0b0e14, 8, 42);
+  const cam = new THREE.PerspectiveCamera(70, W() / H(), .1, 100); cam.rotation.order = "YXZ";
+
+  const M = (c, e) => new THREE.MeshStandardMaterial({ color: c, emissive: e || 0, roughness: .45, metalness: .25 });
+  const plan = (w, h, mat, x, y, z, rx, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, 0); scene.add(m); return m; };
+  const texte = (txt, w, h, fg, bg, px, bord) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d");
+    g.fillStyle = bg; g.fillRect(0, 0, w, h); if (bord) { g.strokeStyle = bord; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8); }
+    g.fillStyle = fg; g.font = `bold ${px}px Georgia`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, w / 2, h / 2); return new THREE.CanvasTexture(c); };
+
+  const carreau = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d");
+    g.fillStyle = "#1c1f26"; g.fillRect(0, 0, 128, 128); g.fillStyle = "#2c313b"; g.fillRect(3, 3, 122, 122);
+    g.strokeStyle = "rgba(255,255,255,0.07)"; g.lineWidth = 1; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(Math.random() * 128, 0); g.lineTo(Math.random() * 128, 128); g.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 36); return t; })();
+  plan(12, 72, new THREE.MeshStandardMaterial({ map: carreau, roughness: .3, metalness: .25 }), 0, 0, -32, -Math.PI / 2);
+  plan(72, 5, M(0xe8e2d4), -6, 2.5, -32, 0, Math.PI / 2);
+  plan(72, 5, M(0xe8e2d4), 6, 2.5, -32, 0, -Math.PI / 2);
+  plan(72, 1.2, M(0x3a3226), -5.97, .6, -32, 0, Math.PI / 2);
+  plan(72, 1.2, M(0x3a3226), 5.97, .6, -32, 0, -Math.PI / 2);
+  plan(12, 72, M(0x15181f), 0, 5, -32, Math.PI / 2);
+  plan(12, 5, M(0xe8e2d4), 0, 2.5, -68);
+  for (let z = 0; z > -68; z -= 6) {
+    [-1, 1].forEach(sd => { const col = new THREE.Mesh(new THREE.BoxGeometry(.5, 5, .5), M(0xd8d0bd)); col.position.set(sd * 5.75, 2.5, z); scene.add(col); });
+    const poutre = new THREE.Mesh(new THREE.BoxGeometry(12, .25, .4), M(0x1c2028)); poutre.position.set(0, 4.88, z); scene.add(poutre);
+    plan(2.4, .3, new THREE.MeshBasicMaterial({ color: 0xfff3d6 }), 0, 4.97, z - 3, Math.PI / 2);
+  }
+  scene.add(new THREE.AmbientLight(0xffffff, .55)); scene.add(new THREE.HemisphereLight(0xbfd8ff, 0x332211, .35));
+
+  const panneau = (an, txt) => { const c = document.createElement("canvas"); c.width = 256; c.height = 340; const g = c.getContext("2d");
+    g.fillStyle = "#14181f"; g.fillRect(0, 0, 256, 340); g.strokeStyle = "#b8862b"; g.lineWidth = 8; g.strokeRect(8, 8, 240, 324);
+    g.fillStyle = "#ffd37a"; g.font = "bold 78px Georgia"; g.textAlign = "center"; g.fillText(an, 128, 120);
+    g.fillStyle = "#e8e2d4"; g.font = "24px Georgia"; let l = "", y = 180;
+    txt.split(" ").forEach(w => { if ((l + w).length > 17) { g.fillText(l.trim(), 128, y); y += 32; l = ""; } l += w + " "; }); g.fillText(l.trim(), 128, y);
+    return new THREE.CanvasTexture(c); };
+  FRISE.forEach((f, k) => { const lieu = [[-1, -8], [1, -12], [-1, -16], [1, -32], [1, -52]][k]; if (!lieu) return;
+    plan(1.7, 2.25, new THREE.MeshBasicMaterial({ map: panneau(f[0], f[1]) }), lieu[0] * 5.93, 2.6, lieu[1], 0, -lieu[0] * Math.PI / 2); });
+
+  function modele(k) {
+    const g = new THREE.Group();
+    const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x || 0, y || 0, z || 0); g.add(o); return o; };
+    const lien = (a, b) => g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]), new THREE.LineBasicMaterial({ color: 0x66ccff })));
+    if (k === "eniac") { add(new THREE.BoxGeometry(1.4, 1.2, .6), M(0x555a66)); for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j++) add(new THREE.BoxGeometry(.14, .14, .05), M(0x222222, 0x33ff77), -.5 + j * .25, -.35 + i * .35, .33); }
+    else if (k === "arpanet") { const P = [[-.6, .5, 0], [.6, .5, 0], [-.6, -.5, 0], [.6, -.5, 0]]; P.forEach(p => add(new THREE.SphereGeometry(.18, 16, 12), M(0x66ccff, 0x113355), p[0], p[1], p[2])); lien(P[0], P[1]); lien(P[2], P[3]); lien(P[0], P[2]); lien(P[1], P[3]); lien(P[0], P[3]); }
+    else if (k === "web") { add(new THREE.SphereGeometry(.7, 24, 16), new THREE.MeshBasicMaterial({ color: 0x3aa0ff, wireframe: true })); add(new THREE.SphereGeometry(.45, 16, 12), M(0x1f6fb2, 0x0a2a4a)); }
+    else if (k === "cloud") { [[0, 0, 0, .5], [-.5, -.1, 0, .38], [.5, -.1, 0, .38], [-.2, .3, .1, .35], [.25, .28, 0, .32]].forEach(c => add(new THREE.SphereGeometry(c[3], 16, 12), M(0xffffff, 0x334455), c[0], c[1], c[2])); }
+    else if (k === "ia") { const cols = [[-.7, [.4, -.4]], [0, [.7, 0, -.7]], [.7, [.4, -.4]]], pts = []; cols.forEach(c => { const l = []; c[1].forEach(y => { add(new THREE.SphereGeometry(.12, 12, 10), M(0xffd37a, 0x553300), c[0], y, 0); l.push([c[0], y, 0]); }); pts.push(l); }); for (let i = 0; i < 2; i++) pts[i].forEach(a => pts[i + 1].forEach(b => lien(a, b))); }
+    else if (k === "shield") { add(new THREE.CylinderGeometry(.75, .4, .15, 6), M(0x2f8f5b, 0x0a3a22)).rotation.x = Math.PI / 2; add(new THREE.BoxGeometry(.5, .12, .08), M(0xffffff, 0x88ffbb), 0, 0, .1); }
+    else if (k === "quantum") { [0, Math.PI / 3, 2 * Math.PI / 3].forEach(a => add(new THREE.TorusGeometry(.7, .025, 8, 40), M(0xb04bff, 0x4a1a77)).rotation.set(a, a / 2, 0)); add(new THREE.SphereGeometry(.12, 12, 10), M(0xffffff, 0xffffff)); }
+    else if (k === "lock") { add(new THREE.BoxGeometry(1, .8, .4), M(0xd9a441), 0, -.2, 0); add(new THREE.TorusGeometry(.32, .07, 10, 20, Math.PI), M(0xcccccc), 0, .2, 0); }
+    else { add(new THREE.BoxGeometry(1, 1, .12), M(0x222a33)); add(new THREE.BoxGeometry(.5, .5, .16), M(0x111111, 0x00c46a)); for (let i = 0; i < 4; i++) { const p = -.36 + i * .24; [[p, .58], [p, -.58]].forEach(q => add(new THREE.BoxGeometry(.08, .18, .05), M(0xcccccc), q[0], q[1], 0)); [[.58, p], [-.58, p]].forEach(q => add(new THREE.BoxGeometry(.18, .08, .05), M(0xcccccc), q[0], q[1], 0)); } }
+    return g;
+  }
+
+  const ZONES = [{ id: "passe", z: -12, c: 0xd9822b }, { id: "present", z: -32, c: 0x3aa0ff }, { id: "futur", z: -52, c: 0xb04bff }];
+  const ex = [], bulles = [];
+  ZONES.forEach(zn => {
+    const s = SALLES[zn.id], css = "#" + zn.c.toString(16).padStart(6, "0");
+    plan(12, 14, new THREE.MeshBasicMaterial({ color: zn.c, transparent: true, opacity: .16 }), 0, .012, zn.z, -Math.PI / 2);
+    [-1, 1].forEach(sd => plan(.12, 14, new THREE.MeshBasicMaterial({ color: zn.c }), sd * 5.4, .02, zn.z, -Math.PI / 2));
+    plan(2, 14, new THREE.MeshBasicMaterial({ color: zn.c, transparent: true, opacity: .55 }), 0, 4.95, zn.z, Math.PI / 2);
+    const L = new THREE.PointLight(zn.c, 1, 22); L.position.set(0, 4.2, zn.z); scene.add(L);
+    plan(6.4, 1.1, new THREE.MeshBasicMaterial({ map: texte(`${s.icone} ${s.nom}`, 768, 132, "#ffffff", "#14181f", 64, css) }), 0, 4, zn.z + 8);
+    const N = 90, arr = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) { arr[i * 3] = (Math.random() - .5) * 11; arr[i * 3 + 1] = Math.random() * 4.5; arr[i * 3 + 2] = zn.z + (Math.random() - .5) * 14; }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(arr, 3));
+    scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: zn.c, size: .07, transparent: true, opacity: .8, depthWrite: false })));
+    bulles.push({ geo, arr });
+    s.expo.forEach((e, k) => {
+      const x = [-3.2, 3.2, -3.2][k], z = zn.z + [4, 0, -4][k];
+      const ombre = new THREE.Mesh(new THREE.CircleGeometry(1.2, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .4 }));
+      ombre.rotation.x = -Math.PI / 2; ombre.position.set(x, .015, z); scene.add(ombre);
+      const base = new THREE.Mesh(new THREE.BoxGeometry(1.9, .12, 1.9), M(0x1c2028)); base.position.set(x, .06, z); scene.add(base);
+      const ped = new THREE.Mesh(new THREE.CylinderGeometry(.7, .8, .9, 24), M(0xf2efe8)); ped.position.set(x, .57, z); scene.add(ped);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(.78, .025, 8, 40), new THREE.MeshBasicMaterial({ color: zn.c }));
+      ring.rotation.x = Math.PI / 2; ring.position.set(x, 1.03, z); scene.add(ring);
+      const faisceau = new THREE.Mesh(new THREE.ConeGeometry(1.1, 4, 24, 1, true), new THREE.MeshBasicMaterial({ color: zn.c, transparent: true, opacity: .09, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+      faisceau.position.set(x, 2.95, z); scene.add(faisceau);
+      const m = modele(e[3]); m.position.set(x, 1.75, z); scene.add(m);
+      const lab = plan(2.4, .5, new THREE.MeshBasicMaterial({ map: texte(e[1], 384, 80, "#ffd37a", "#14181f", 34, css) }), x, 2.95, z);
+      ex.push({ id: zn.id, k, e, x, z, m, lab, ped, ring });
+    });
+  });
+
+  const ouverte = fini(), accent = ouverte ? 0x2fe08a : 0xff4040;
+  const porte = new THREE.Mesh(new THREE.BoxGeometry(4, 3.6, .3), M(ouverte ? 0x2f8f5b : 0x8f2a20, ouverte ? 0x0a4a28 : 0x4a0a0a));
+  porte.position.set(0, 1.8, -64); scene.add(porte);
+  const roue = new THREE.Group(); roue.position.z = .2; porte.add(roue);
+  roue.add(new THREE.Mesh(new THREE.TorusGeometry(1.1, .05, 10, 48), new THREE.MeshBasicMaterial({ color: accent })));
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, b = new THREE.Mesh(new THREE.BoxGeometry(.2, .2, .14), M(0xcccccc)); b.position.set(Math.cos(a) * 1.1, Math.sin(a) * 1.1, 0); roue.add(b); }
+  const cadre = new THREE.Mesh(new THREE.BoxGeometry(5, 4.4, .2), M(0x333a46)); cadre.position.set(0, 2.2, -64.3); scene.add(cadre);
+  plan(5, 4, new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: .18 }), 0, .02, -61.5, -Math.PI / 2);
+  plan(5, .9, new THREE.MeshBasicMaterial({ map: texte(ouverte ? "🔓 Archives secrètes" : "🔒 Archives secrètes", 640, 112, "#ffffff", "#14181f", 56, ouverte ? "#2fe08a" : "#ff4040") }), 0, 4.6, -63.6);
+  const LV = new THREE.PointLight(accent, 1.3, 16); LV.position.set(0, 3, -60); scene.add(LV);
+
+  const pos = { x: 0, z: 2 }, keys = {}; let yaw = 0, pitch = 0, cible = null, drag = null, raf, last = performance.now(), courant = null, foc = null, dist = 0, survol = null;
+  const rc = new THREE.Raycaster(), mouse = new THREE.Vector2();
+  const kd = e => { if (e.target.tagName === "INPUT") return; if (e.code === "Escape" && foc) fermer(); keys[e.code] = true; if (e.code.startsWith("Arrow")) e.preventDefault(); };
+  const ku = e => { keys[e.code] = false; };
+  const rs = () => { renderer.setSize(W(), H()); cam.aspect = W() / H(); cam.updateProjectionMatrix(); };
+  window.addEventListener("keydown", kd); window.addEventListener("keyup", ku); window.addEventListener("resize", rs);
+  const cv = renderer.domElement;
+  const fiche = $("#fiche"), detail = $("#detail");
+  const pick = e => { const r = cv.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); rc.setFromCamera(mouse, cam);
+    const hit = rc.intersectObjects(ex.reduce((t, o) => t.concat([o.m, o.ped]), []), true)[0]; if (!hit) return null;
+    let ob = hit.object; while (ob && !ex.some(o => o.m === ob || o.ped === ob)) ob = ob.parent;
+    return ob ? ex.find(o => o.m === ob || o.ped === ob) : null; };
+  const fermer = () => { if (foc) foc.o.m.rotation.x = 0; foc = null; detail.style.display = "none"; courant = "reset"; };
+  const ouvrir = o => { const tx = o.x > 0 ? o.x - 2.4 : o.x + 2.4; foc = { o, tx, tz: o.z, yaw: Math.atan2(-(o.x - tx), 0) }; cible = null;
+    detail.innerHTML = `<button id="fermer">✕</button><small>${SALLES[o.id].nom} · ${o.e[0]}</small><h3>${o.e[1]}</h3><p>${o.e[2]}</p>${blocPlus(o.e[3])}<p class="astuce">🖱️ Glissez pour faire tourner l'objet · Échap pour fermer</p><a href="#${o.id}">Voir la salle en 2D →</a>`;
+    detail.style.display = "block"; $("#fermer").onclick = fermer; };
+  cv.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; dist = 0; cv.style.cursor = "grabbing"; });
+  window.addEventListener("pointerup", e => {
+    if (drag && dist < 6 && e.target === cv) { const o = pick(e); if (o) ouvrir(o); else if (foc) fermer(); }
+    drag = null; cv.style.cursor = "grab"; ["btnF", "btnB", "btnL", "btnR"].forEach(k => keys[k] = false); });
+  cv.addEventListener("pointermove", e => {
+    if (!drag) { survol = pick(e); cv.style.cursor = survol ? "pointer" : "grab"; return; }
+    const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; dist += Math.abs(dx) + Math.abs(dy);
+    if (foc) { foc.o.m.rotation.y += dx * .012; foc.o.m.rotation.x = Math.max(-1, Math.min(1, foc.o.m.rotation.x + dy * .008)); }
+    else { yaw -= dx * .004; pitch = Math.max(-.6, Math.min(.6, pitch - dy * .003)); }
+    drag = [e.clientX, e.clientY]; });
+  ["btnF", "btnB", "btnL", "btnR"].forEach(k => $("#" + k).addEventListener("pointerdown", e => { e.stopPropagation(); keys[k] = true; }));
+  document.querySelectorAll("#hud button").forEach(b => b.onclick = () => { fermer(); cible = { x: 0, z: +b.dataset.go }; });
+
+  const mini = $("#mini"), mg = mini.getContext("2d");
+  const MX = x => (x + 6) / 12 * mini.width, MZ = z => (3 - z) / 71 * mini.height;
+  const carte = () => { mg.clearRect(0, 0, mini.width, mini.height); mg.fillStyle = "rgba(10,14,20,0.8)"; mg.fillRect(0, 0, mini.width, mini.height);
+    ZONES.forEach(zn => { mg.fillStyle = "#" + zn.c.toString(16).padStart(6, "0") + "66"; mg.fillRect(0, MZ(zn.z + 7), mini.width, MZ(zn.z - 7) - MZ(zn.z + 7)); });
+    mg.fillStyle = "#ffd37a"; ex.forEach(o => mg.fillRect(MX(o.x) - 2, MZ(o.z) - 2, 4, 4));
+    mg.fillStyle = ouverte ? "#2fe08a" : "#ff4040"; mg.fillRect(MX(-2), MZ(-64), MX(2) - MX(-2), 4);
+    mg.save(); mg.translate(MX(pos.x), MZ(pos.z)); mg.rotate(Math.atan2(Math.cos(yaw), -Math.sin(yaw))); mg.fillStyle = "#ffffff";
+    mg.beginPath(); mg.moveTo(7, 0); mg.lineTo(-4, -4); mg.lineTo(-4, 4); mg.closePath(); mg.fill(); mg.restore(); };
+  mini.addEventListener("pointerdown", e => { e.stopPropagation(); fermer(); const r = mini.getBoundingClientRect(); cible = { x: 0, z: 3 - (e.clientY - r.top) / r.height * 71 }; });
+
+  function boucle(t) {
+    raf = requestAnimationFrame(boucle);
+    const dt = Math.min((t - last) / 1000, .05); last = t;
+    const f = (keys.KeyW || keys.ArrowUp || keys.btnF ? 1 : 0) - (keys.KeyS || keys.ArrowDown || keys.btnB ? 1 : 0), s = (keys.KeyD || keys.btnR ? 1 : 0) - (keys.KeyA || keys.btnL ? 1 : 0);
+    yaw += ((keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0)) * 1.6 * dt;
+    if (f || s) { cible = null; if (foc) fermer(); pos.x += (-Math.sin(yaw) * f + Math.cos(yaw) * s) * 3.2 * dt; pos.z += (-Math.cos(yaw) * f - Math.sin(yaw) * s) * 3.2 * dt; }
+    if (cible) { const k = Math.min(dt * 4, 1); pos.x += (cible.x - pos.x) * k; pos.z += (cible.z - pos.z) * k; yaw -= yaw * k; if (Math.abs(cible.z - pos.z) < .05) cible = null; }
+    if (foc) { const k = Math.min(dt * 3.5, 1); pos.x += (foc.tx - pos.x) * k; pos.z += (foc.tz - pos.z) * k; let d = foc.yaw - yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); yaw += d * k; pitch -= pitch * k; }
+    pos.x = Math.max(-5.2, Math.min(5.2, pos.x)); pos.z = Math.max(-62.5, Math.min(3, pos.z));
+    ex.forEach(o => { const dx = pos.x - o.x, dz = pos.z - o.z, d = Math.hypot(dx, dz); if (d < 1.3 && d > 0) { pos.x = o.x + dx / d * 1.3; pos.z = o.z + dz / d * 1.3; } });
+    cam.position.set(pos.x, 1.7 + ((f || s) ? Math.sin(t / 110) * .03 : 0), pos.z); cam.rotation.set(pitch, yaw, 0);
+    ex.forEach(o => { const on = foc && foc.o === o; if (!on) o.m.rotation.y += dt * .7; o.m.scale.setScalar(o.m.scale.x + ((on ? 1.7 : o === survol ? 1.12 : 1) - o.m.scale.x) * Math.min(dt * 5, 1)); o.m.position.y = 1.75 + (o.m.scale.x - 1) * .75; o.lab.position.y = 2.95 + (o.m.scale.x - 1) * .9; o.lab.lookAt(cam.position.x, o.lab.position.y, cam.position.z); });
+    bulles.forEach(b => { const a = b.arr; for (let i = 0; i < a.length; i += 3) { a[i + 1] += dt * .15; if (a[i + 1] > 4.6) a[i + 1] = 0; } b.geo.attributes.position.needsUpdate = true; });
+    roue.rotation.z += dt * (ouverte ? .3 : 1); ex.forEach(o => o.ring.scale.setScalar(1 + Math.sin(t / 400 + o.x) * .03));
+    porte.position.y += ((ouverte ? 5.4 : 1.8) - porte.position.y) * Math.min(dt * 1.5, 1);
+
+    let best = null, bd = 3.6; ex.forEach(o => { const d = Math.hypot(o.x - pos.x, o.z - pos.z); if (d < bd) { bd = d; best = o; } });
+    const cle = foc ? "foc" : best ? best.id + best.k : (pos.z < -57 ? "vault" : null);
+    if (cle !== courant) {
+      courant = cle; fiche.style.display = cle && cle !== "foc" ? "block" : "none";
+      if (cle === "foc") { } else if (best) fiche.innerHTML = `<b>${best.e[0]}</b> · ${best.e[1]}<p>${best.e[2]}</p><p><i>👆 Cliquez sur l'œuvre pour l'agrandir</i></p><a href="#${best.id}">Voir la salle en 2D →</a>`;
+      else if (cle) fiche.innerHTML = ouverte ? `<b>🔓 Archives secrètes ouvertes</b><p>Bravo Gardien, le musée est sauvé !</p>` : `<b>🔒 Archives verrouillées</b><p>Résolvez les 3 énigmes du Cyber Escape pour ouvrir cette porte.</p><a href="#escape">Aller au Cyber Escape →</a>`;
+    }
+    carte();
+    renderer.render(scene, cam);
+  }
+  rs(); raf = requestAnimationFrame(boucle);
+  window.stop3d = () => { cancelAnimationFrame(raf); window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); window.removeEventListener("resize", rs); renderer.dispose(); };
+}
+
+function route() {
+  const id = location.hash.slice(1);
+  if (window.stop3d) { window.stop3d(); window.stop3d = null; }
+  entete();
+  if (!debloque() && id !== "couloir") portail();
+  else if (id === "couloir") couloir();
+  else if (id === "portail") portail();
+  else if (id === "visite") visite();
+  else if (id === "escape") escape();
+  else if (SALLES[id]) expo(id);
+  else hall();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+demarrer().finally(route);
+</script>
+</body>
+</html>
